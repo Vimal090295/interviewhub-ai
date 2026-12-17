@@ -1802,3 +1802,503 @@ a {
     padding: 16px;
   }
 }
+
+/* Interview statistics */
+.interview-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.interview-stat-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.interview-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 8px;
+}
+
+.interview-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.interview-stat-card strong {
+  color: #172554;
+  font-size: 25px;
+}
+
+/* Interview dashboard */
+.interview-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.interview-panel,
+.study-progress-card,
+.question-bank-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.interview-panel-heading,
+.study-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.interview-panel-heading h3,
+.study-progress-heading h3 {
+  margin: 0 0 5px;
+  color: #172554;
+}
+
+.interview-panel-heading p,
+.study-progress-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Upcoming interviews */
+.upcoming-interview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upcoming-interview-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.upcoming-interview-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.interview-date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 56px;
+  background: #eef2ff;
+  border-radius: 8px;
+  color: #4338ca;
+}
+
+.interview-date-box strong {
+  font-size: 19px;
+}
+
+.interview-date-box span {
+  font-size: 11px;
+}
+
+.interview-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.interview-info h4 {
+  margin: 0 0 4px;
+  color: #172554;
+}
+
+.interview-info p {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.interview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.interview-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.upcoming-interview-item > button {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.upcoming-interview-item > button:hover {
+  color: #dc2626;
+}
+
+.interview-empty {
+  padding: 28px 15px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* Study progress */
+.study-progress-heading > svg {
+  color: #4f46e5;
+}
+
+.study-progress-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 25px 0 12px;
+}
+
+.study-progress-total strong {
+  font-size: 34px;
+  color: #4338ca;
+}
+
+.study-progress-total span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.study-progress-track {
+  height: 10px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.study-progress-value {
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.study-progress-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.study-progress-breakdown > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.study-progress-breakdown > div > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.study-progress-breakdown span {
+  color: #475569;
+  font-size: 13px;
+}
+
+.study-progress-breakdown strong {
+  color: #172554;
+}
+
+.progress-mastered svg {
+  color: #059669;
+}
+
+.progress-revision svg {
+  color: #d97706;
+}
+
+.progress-not-started svg {
+  color: #64748b;
+}
+
+/* Question bank */
+.question-bank-section {
+  margin-bottom: 24px;
+}
+
+.question-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.question-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 200px;
+  padding: 0 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  color: #64748b;
+}
+
+.question-search input {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+
+.question-filters select {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.question-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 17px 10px;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #edf0f4;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.question-list-item:last-child {
+  border-bottom: none;
+}
+
+.question-list-item:hover {
+  background: #f8fafc;
+}
+
+.question-list-content {
+  min-width: 0;
+}
+
+.question-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.question-tags span {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+}
+
+.question-tags .difficulty-beginner {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.question-tags .difficulty-intermediate {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.question-tags .difficulty-advanced {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.question-list-content h4 {
+  margin: 10px 0 5px;
+  color: #172554;
+  font-size: 14px;
+}
+
+.question-list-content p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.question-list-icon {
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+/* Practice modal */
+.practice-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.practice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.practice-header > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+}
+
+.practice-content {
+  padding: 28px 0;
+}
+
+.practice-topic {
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.practice-content h2 {
+  color: #172554;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.answer-hidden {
+  padding: 25px;
+  background: #f8fafc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.answer-hidden p {
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.practice-answer {
+  padding: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.practice-answer h3 {
+  margin-top: 0;
+  color: #166534;
+}
+
+.practice-answer p {
+  color: #334155;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.practice-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 18px;
+}
+
+.practice-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .interview-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interview-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .interview-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .interview-stat-card {
+    padding: 14px;
+  }
+
+  .question-filters {
+    flex-direction: column;
+  }
+
+  .question-search {
+    min-height: 44px;
+  }
+
+  .question-filters select {
+    width: 100%;
+  }
+
+  .practice-modal {
+    padding: 17px;
+  }
+
+  .practice-content h2 {
+    font-size: 18px;
+  }
+
+  .practice-actions {
+    flex-direction: column;
+  }
+
+  .practice-actions button {
+    width: 100%;
+  }
+}

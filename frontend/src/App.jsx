@@ -16,6 +16,8 @@ import MainLayout from "./components/layout/MainLayout";
 import FeaturePlaceholderPage from "./pages/FeaturePlaceholderPage";
 import ApplicationsPage from "./pages/ApplicationsPage";
 import ResumesPage from "./pages/ResumesPage";
+import InterviewPrepPage from "./pages/InterviewPrepPage";
+
 const App = () => {
   return (
     <BrowserRouter>
@@ -33,7 +35,7 @@ const App = () => {
             />
             <Route path="/applications" element={<ApplicationsPage />} />
 <Route path="/resumes" element={<ResumesPage  />} />
-<Route path="/interviews" element={<FeaturePlaceholderPage />} />
+<Route path="/interviews" element={<InterviewPrepPage  />} />
 <Route path="/ai-assistant" element={<FeaturePlaceholderPage />} />
 <Route path="/settings" element={<FeaturePlaceholderPage />} />
           </Route>

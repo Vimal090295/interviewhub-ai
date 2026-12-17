@@ -2,14 +2,14 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-import { env } from "../../../config/env.js";
-import ApiError from "../../../utils/ApiError.js";
+import { env } from "../../config/env.js";
+import ApiError from "../../utils/ApiError.js";
 
 import {
   createUser,
   findUserByEmail,
   findUserById,
-} from "../../users/repositories/user.repository.js";
+} from "../users/user.repository.js";
 
 const generateToken = (userId) => {
   return jwt.sign(

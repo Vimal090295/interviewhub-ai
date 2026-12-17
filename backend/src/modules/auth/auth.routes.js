@@ -5,16 +5,16 @@ import {
   register,
   login,
   getMe,
-} from "../controllers/auth.controller.js";
+} from "./controllers/auth.controller.js";
 
 import {
   registerSchema,
   loginSchema,
-} from "../validators/auth.validation.js";
+} from "./auth.validation.js";
 
-import validate from "../../../middleware/validate.middleware.js";
-import authMiddleware from "../../../middleware/auth.middleware.js";
-import asyncHandler from "../../../utils/asyncHandler.js";
+import validate from "../../middleware/validate.middleware.js";
+import authMiddleware from "../../middleware/auth.middleware.js";
+import asyncHandler from "../../utils/asyncHandler.js";
 
 const router = express.Router();
 

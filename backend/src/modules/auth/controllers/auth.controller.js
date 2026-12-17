@@ -5,7 +5,7 @@ import {
   registerUser,
   loginUser,
   getCurrentUser,
-} from "../services/auth.service.js";
+} from "../auth.service.js";
 
 export const register = async (req, res) => {
   const result = await registerUser(req.validated.body);

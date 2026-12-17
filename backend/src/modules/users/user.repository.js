@@ -1,5 +1,5 @@
 
-import User from "../models/user.model.js";
+import User from "./user.model.js";
 
 export const createUser = async (userData) => {
   return User.create(userData);

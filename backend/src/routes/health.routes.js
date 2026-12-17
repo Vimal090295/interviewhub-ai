@@ -1,14 +1,21 @@
 
-import express from 'express';
+import express from "express";
+import ApiResponse from "../utils/ApiResponse.js";
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'InterviewHub AI backend is healthy',
-    timestamp: new Date().toISOString(),
-  });
+router.get("/", (req, res) => {
+  const response = new ApiResponse(
+    200,
+    {
+      status: "healthy",
+      service: "InterviewHub AI API",
+      timestamp: new Date().toISOString(),
+    },
+    "Backend is healthy"
+  );
+
+  res.status(200).json(response);
 });
 
 export default router;

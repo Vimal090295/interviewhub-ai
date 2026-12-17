@@ -14,6 +14,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import MainLayout from "./components/layout/MainLayout";
 
 import FeaturePlaceholderPage from "./pages/FeaturePlaceholderPage";
+import ApplicationsPage from "./pages/ApplicationsPage";
 
 const App = () => {
   return (
@@ -30,7 +31,7 @@ const App = () => {
               path="/dashboard"
               element={<DashboardPage />}
             />
-            <Route path="/applications" element={<FeaturePlaceholderPage />} />
+            <Route path="/applications" element={<ApplicationsPage />} />
 <Route path="/resumes" element={<FeaturePlaceholderPage />} />
 <Route path="/interviews" element={<FeaturePlaceholderPage />} />
 <Route path="/ai-assistant" element={<FeaturePlaceholderPage />} />

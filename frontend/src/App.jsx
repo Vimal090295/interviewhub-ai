@@ -18,6 +18,7 @@ import ApplicationsPage from "./pages/ApplicationsPage";
 import ResumesPage from "./pages/ResumesPage";
 import InterviewPrepPage from "./pages/InterviewPrepPage";
 import AIAssistantPage from "./pages/AIAssistantPage";
+import SettingsPage from "./pages/SettingsPage";
 
 const App = () => {
   return (
@@ -38,7 +39,7 @@ const App = () => {
 <Route path="/resumes" element={<ResumesPage  />} />
 <Route path="/interviews" element={<InterviewPrepPage  />} />
 <Route path="/ai-assistant" element={<AIAssistantPage />} />
-<Route path="/settings" element={<FeaturePlaceholderPage />} />
+<Route path="/settings" element={<SettingsPage  />} />
           </Route>
         </Route>
 

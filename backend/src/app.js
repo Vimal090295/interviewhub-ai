@@ -1,5 +1,5 @@
-const express = require('express');
-const healthRoutes = require('./routes/health.routes');
+import express from 'express';
+import healthRoutes from './routes/health.routes.js';
 
 const app = express();
 
@@ -14,4 +14,4 @@ app.get('/', (req, res) => {
   });
 });
 
-module.exports = app;
+export default app;

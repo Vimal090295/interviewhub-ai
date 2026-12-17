@@ -1,7 +1,10 @@
-const app = require('./app');
 
-const port = process.env.PORT || 3000;
+import app from "./app.js";
+import { env } from "./config/env.js";
 
-app.listen(port, () => {
-  console.log(`InterviewHub API listening on port ${port}`);
+app.listen(env.PORT, () => {
+  console.log(
+    `InterviewHub AI backend running on port ${env.PORT}`
+  );
+  console.log(`Environment: ${env.NODE_ENV}`);
 });

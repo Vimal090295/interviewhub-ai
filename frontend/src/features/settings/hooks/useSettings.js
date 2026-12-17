@@ -1,10 +1,9 @@
+import { useState } from "react";
 
-import { useEffect, useState } from "react";
-
-const defaultSettings = {
+const createDefaultSettings = (authUser) => ({
   profile: {
-    name: "",
-    email: "",
+    name: authUser?.name || "",
+    email: authUser?.email || "",
     phone: "",
     location: "",
     designation: "",
@@ -20,52 +19,27 @@ const defaultSettings = {
     weeklyReport: false,
   },
   aiPreferences: {
-    responseStyle: "detailed",
+    responseStyle: "balanced",
     difficultyLevel: "intermediate",
     includeCodeExamples: true,
     includeExplanations: true,
   },
-};
+});
 
 const useSettings = (authUser) => {
-  const [settings, setSettings] = useState(() => ({
-    ...defaultSettings,
-    profile: {
-      ...defaultSettings.profile,
-      name: authUser?.name || "",
-      email: authUser?.email || "",
-    },
-  }));
+  const [settings, setSettings] = useState(() =>
+    createDefaultSettings(authUser)
+  );
+  const [savedSettings, setSavedSettings] = useState(() =>
+    createDefaultSettings(authUser)
+  );
 
-  const [savedSettings, setSavedSettings] = useState(settings);
-
-  useEffect(() => {
-    setSettings((previous) => ({
-      ...previous,
-      profile: {
-        ...previous.profile,
-        name: authUser?.name || previous.profile.name,
-        email: authUser?.email || previous.profile.email,
-      },
-    }));
-  }, [authUser]);
-
-  const updateSettings = (section, field, value) => {
+  const updateSettings = (section, key, value) => {
     setSettings((previous) => ({
       ...previous,
       [section]: {
         ...previous[section],
-        [field]: value,
-      },
-    }));
-  };
-
-  const updateMultipleSettings = (section, values) => {
-    setSettings((previous) => ({
-      ...previous,
-      [section]: {
-        ...previous[section],
-        ...values,
+        [key]: value,
       },
     }));
   };
@@ -78,13 +52,11 @@ const useSettings = (authUser) => {
     setSettings(savedSettings);
   };
 
-  const hasChanges =
-    JSON.stringify(settings) !== JSON.stringify(savedSettings);
+  const hasChanges = JSON.stringify(settings) !== JSON.stringify(savedSettings);
 
   return {
     settings,
     updateSettings,
-    updateMultipleSettings,
     saveSettings,
     resetSettings,
     hasChanges,

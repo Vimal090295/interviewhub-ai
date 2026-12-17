@@ -1,11 +1,19 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
 import LoginPage from "./features/auth/LoginPage";
 import RegisterPage from "./features/auth/RegisterPage";
+
 import DashboardPage from "./pages/DashboardPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-import AppLayout from "./layouts/AppLayout";
+import MainLayout from "./components/layout/MainLayout";
+
+import FeaturePlaceholderPage from "./pages/FeaturePlaceholderPage";
 
 const App = () => {
   return (
@@ -15,17 +23,21 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        {/* Protected routes */}
+        {/* Protected application routes */}
         <Route element={<ProtectedRoute />}>
-          <Route element={<AppLayout />}>
+          <Route element={<MainLayout />}>
             <Route
               path="/dashboard"
               element={<DashboardPage />}
             />
+            <Route path="/applications" element={<FeaturePlaceholderPage />} />
+<Route path="/resumes" element={<FeaturePlaceholderPage />} />
+<Route path="/interviews" element={<FeaturePlaceholderPage />} />
+<Route path="/ai-assistant" element={<FeaturePlaceholderPage />} />
+<Route path="/settings" element={<FeaturePlaceholderPage />} />
           </Route>
         </Route>
 
-        {/* Default route */}
         <Route
           path="/"
           element={<Navigate to="/dashboard" replace />}

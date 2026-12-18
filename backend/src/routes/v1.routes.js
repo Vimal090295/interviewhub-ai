@@ -5,6 +5,7 @@ import userRoutes from "../modules/users/user.routes.js";
 import applicationRoutes from "../modules/applications/application.routes.js";
 import resumeRoutes from "../modules/resumes/resume.routes.js";
 import interviewRoutes from "../modules/interviews/interview.routes.js";
+import interviewPrepRoutes from "../modules/interview-prep/interview-prep.routes.js";
 import aiRoutes from "../modules/ai/ai.routes.js";
 
 const router = express.Router();
@@ -14,6 +15,7 @@ router.use("/users", userRoutes);
 router.use("/applications", applicationRoutes);
 router.use("/resumes", resumeRoutes);
 router.use("/interviews", interviewRoutes);
+router.use("/interview-prep", interviewPrepRoutes);
 router.use("/ai", aiRoutes);
 
 export default router;

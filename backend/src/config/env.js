@@ -28,4 +28,6 @@ export const env = Object.freeze({
     process.env.JWT_REFRESH_EXPIRES_IN || "7d",
 
   OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
+  UPLOAD_DIR: process.env.UPLOAD_DIR || "uploads/resumes",
+MAX_RESUME_SIZE_MB: Number(process.env.MAX_RESUME_SIZE_MB || 5),
 });

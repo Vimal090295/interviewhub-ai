@@ -1,14 +1,49 @@
-import express from "express";
-import authMiddleware from "../../middleware/auth.middleware.js";
+import { Router } from "express";
+import rateLimit from "express-rate-limit";
 
-const router = express.Router();
+import authMiddleware from "../../middleware/auth.middleware.js";
+import validateMiddleware from "../../middleware/validate.middleware.js";
+
+import {
+  testAIRequestSchema,
+  structuredAITestSchema,
+} from "./ai.validation.js";
+
+import {
+  testAI,
+  testStructuredAI,
+  getAIHealth,
+} from "./ai.controller.js";
+
+const router = Router();
+
+const aiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many AI requests. Please try again later.",
+  },
+});
 
 router.use(authMiddleware);
 
-// GET    /api/v1/ai/conversations
-// POST   /api/v1/ai/conversations
-// GET    /api/v1/ai/conversations/:id
-// POST   /api/v1/ai/conversations/:id/messages
-// DELETE /api/v1/ai/conversations/:id
+router.get("/health", getAIHealth);
+
+router.post(
+  "/test",
+  aiLimiter,
+  validateMiddleware(testAIRequestSchema),
+  testAI
+);
+
+router.post(
+  "/test/structured",
+  aiLimiter,
+  validateMiddleware(structuredAITestSchema),
+  testStructuredAI
+);
 
 export default router;

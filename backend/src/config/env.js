@@ -26,8 +26,14 @@ export const env = Object.freeze({
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "15m",
   JWT_REFRESH_EXPIRES_IN:
     process.env.JWT_REFRESH_EXPIRES_IN || "7d",
-
-  OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
   UPLOAD_DIR: process.env.UPLOAD_DIR || "uploads/resumes",
 MAX_RESUME_SIZE_MB: Number(process.env.MAX_RESUME_SIZE_MB || 5),
+AI_PROVIDER: process.env.AI_PROVIDER || "openai",
+AI_MODEL: process.env.AI_MODEL || "gpt-6.2-sol",
+AI_MAX_OUTPUT_TOKENS: Number(
+  process.env.AI_MAX_OUTPUT_TOKENS || 1500
+),
+AI_TIMEOUT_MS: Number(process.env.AI_TIMEOUT_MS || 45000),
+AI_MAX_RETRIES: Number(process.env.AI_MAX_RETRIES || 2),
+OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
 });

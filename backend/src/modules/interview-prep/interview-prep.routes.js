@@ -18,6 +18,24 @@ import {
   getProgressSummary,
 } from "./interview-prep.controller.js";
 
+
+import {
+  generateQuestionsSchema,
+  generatedSetParamsSchema,
+} from "./ai-generation/question-generation.validation.js";
+
+import {
+  generatedQuestionProgressSchema,
+} from "./ai-generation/generated-question-progress.validation.js";
+
+import {
+  generateInterviewQuestions,
+  getGeneratedQuestionSets,
+  getGeneratedQuestionSet,
+  updateGeneratedQuestionProgress,
+} from "./ai-generation/question-generation.controller.js";
+
+
 const router = Router();
 
 router.use(authMiddleware);
@@ -50,5 +68,30 @@ router.get(
   validateMiddleware(questionIdSchema),
   getQuestionById
 );
+
+
+router.post(
+  "/generate",
+  validateMiddleware(generateQuestionsSchema),
+  generateInterviewQuestions
+);
+
+router.get(
+  "/generated",
+  getGeneratedQuestionSets
+);
+
+router.get(
+  "/generated/:setId",
+  validateMiddleware(generatedSetParamsSchema),
+  getGeneratedQuestionSet
+);
+
+router.patch(
+  "/generated/:setId/questions/:questionId",
+  validateMiddleware(generatedQuestionProgressSchema),
+  updateGeneratedQuestionProgress
+);
+
 
 export default router;

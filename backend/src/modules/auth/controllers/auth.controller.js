@@ -1,9 +1,9 @@
-import authService from "./auth.service.js";
+import authService from "../auth.service.js";
 
-import asyncHandler from "../../utils/asyncHandler.js";
-import { sendSuccess } from "../../utils/apiResponse.js";
+import asyncHandler from "../../../utils/asyncHandler.js";
+import { sendSuccess } from "../../../utils/ApiResponse.js";
 
-import { env } from "../../config/env.js";
+import { env } from "../../../config/env.js";
 
 const cookieOptions = {
   httpOnly: true,

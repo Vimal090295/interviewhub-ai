@@ -1,6 +1,6 @@
 import express from "express";
 
-import authController from "./auth.controller.js";
+import authController from "./controllers/auth.controller.js";
 
 import authMiddleware from "../../middleware/auth.middleware.js";
 import validate from "../../middleware/validate.middleware.js";

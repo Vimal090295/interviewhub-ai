@@ -1,7 +1,7 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiError from "../utils/ApiError.js";
 
-import userRepository from "../repositories/user.repository.js";
+import userRepository from "../modules/users/user.repository.js";
 
 import { verifyToken } from "../utils/authTokens.js";
 

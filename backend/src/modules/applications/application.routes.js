@@ -1,14 +1,56 @@
-import express from "express";
+import { Router } from "express";
+
 import authMiddleware from "../../middleware/auth.middleware.js";
+import validateMiddleware from "../../middleware/validate.middleware.js";
 
-const router = express.Router();
+import {
+  createApplicationSchema,
+  updateApplicationSchema,
+  applicationIdSchema,
+  listApplicationsSchema,
+} from "./application.validation.js";
 
+import {
+  createApplication,
+  getApplications,
+  getApplicationById,
+  updateApplication,
+  deleteApplication,
+} from "./application.controller.js";
+
+const router = Router();
+
+// All application endpoints require authentication.
 router.use(authMiddleware);
 
-// GET    /api/v1/applications
-// POST   /api/v1/applications
-// GET    /api/v1/applications/:id
-// PATCH  /api/v1/applications/:id
-// DELETE /api/v1/applications/:id
+router.post(
+  "/",
+  validateMiddleware(createApplicationSchema),
+  createApplication
+);
+
+router.get(
+  "/",
+  validateMiddleware(listApplicationsSchema),
+  getApplications
+);
+
+router.get(
+  "/:id",
+  validateMiddleware(applicationIdSchema),
+  getApplicationById
+);
+
+router.patch(
+  "/:id",
+  validateMiddleware(updateApplicationSchema),
+  updateApplication
+);
+
+router.delete(
+  "/:id",
+  validateMiddleware(applicationIdSchema),
+  deleteApplication
+);
 
 export default router;

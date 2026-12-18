@@ -1,5 +1,5 @@
 
-import userRepository from "../../repositories/user.repository.js";
+import userRepository from "./user.repository.js";
 import ApiError from "../../utils/ApiError.js";
 
 const getProfile = async (userId) => {

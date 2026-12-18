@@ -1,5 +1,5 @@
 
-import User from "../models/user.model.js";
+import User from "../../models/user.model.js";
 
 const create = (userData) => User.create(userData);
 

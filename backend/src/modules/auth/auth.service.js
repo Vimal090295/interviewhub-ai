@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 
-import userRepository from "../../repositories/user.repository.js";
+import userRepository from "../users/user.repository.js";
 
 import ApiError from "../../utils/ApiError.js";
 

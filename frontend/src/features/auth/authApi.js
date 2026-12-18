@@ -6,7 +6,7 @@ export const authApi = createApi({
 
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_API_URL,
-
+    credentials: "include",
     prepareHeaders: (headers, { getState }) => {
       const token = getState().auth.token;
 
@@ -24,6 +24,13 @@ export const authApi = createApi({
         url: "/auth/register",
         method: "POST",
         body: userData,
+      }),
+    }),
+    
+    refresh: builder.mutation({
+      query: () => ({
+        url: "/auth/refresh",
+        method: "POST",
       }),
     }),
 
@@ -45,4 +52,5 @@ export const {
   useRegisterMutation,
   useLoginMutation,
   useGetMeQuery,
+  useRefreshMutation
 } = authApi;

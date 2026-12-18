@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -7,8 +6,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      minlength: 2,
-      maxlength: 80,
+      maxlength: 100,
     },
 
     email: {
@@ -25,10 +23,15 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
-    role: {
+    refreshTokenHash: {
       type: String,
-      enum: ["user", "admin"],
-      default: "user",
+      default: null,
+      select: false,
+    },
+
+    tokenVersion: {
+      type: Number,
+      default: 0,
     },
   },
   {

@@ -111,11 +111,30 @@ Do not invent technical facts.
   }
 };
 
+export const generateStructuredAI = async ({
+  systemPrompt,
+  userPrompt,
+  schemaName,
+  jsonSchema,
+}) => {
+  try {
+    return await openAIProvider.generateStructured({
+      systemPrompt,
+      userPrompt,
+      schemaName,
+      jsonSchema,
+    });
+  } catch (error) {
+    throw mapProviderError(error);
+  }
+};
+
 const isAIConfigured = () => Boolean(env.OPENAI_API_KEY);
 
 const aiService = {
   generateAssistantResponse,
   generateStructuredTestResponse,
+  generateStructuredAI,
   isAIConfigured,
 };
 

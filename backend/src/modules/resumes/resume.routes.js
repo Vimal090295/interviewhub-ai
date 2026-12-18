@@ -3,7 +3,7 @@ import { Router } from "express";
 
 import authMiddleware from "../../middleware/auth.middleware.js";
 import validateMiddleware from "../../middleware/validate.middleware.js";
-
+import { validate } from "../../middleware/validate.middleware.js";
 import uploadResumeFile from "./resume.upload.middleware.js";
 
 import {
@@ -19,6 +19,16 @@ import {
   setPrimaryResume,
   deleteResume,
 } from "./resume.controller.js";
+
+import {
+  resumeIdParamsSchema,
+} from "./analysis/resume-analysis.validation.js";
+
+import {
+  startResumeAnalysis,
+  getLatestResumeAnalysis,
+  getResumeAnalysisHistory,
+} from "./analysis/resume-analysis.controller.js";
 
 const router = Router();
 
@@ -61,5 +71,24 @@ router.delete(
   validateMiddleware(resumeIdSchema),
   deleteResume
 );
+
+router.post(
+  "/:resumeId/analyze",
+  validate(resumeIdParamsSchema),
+  startResumeAnalysis
+);
+
+router.get(
+  "/:resumeId/analysis",
+  validate(resumeIdParamsSchema),
+  getLatestResumeAnalysis
+);
+
+router.get(
+  "/:resumeId/analyses",
+  validate(resumeIdParamsSchema),
+  getResumeAnalysisHistory
+);
+
 
 export default router;

@@ -1,12 +1,19 @@
-
 import express from "express";
 
-import healthRoutes from "./health.routes.js";
 import authRoutes from "../modules/auth/auth.routes.js";
+import userRoutes from "../modules/users/user.routes.js";
+import applicationRoutes from "../modules/applications/application.routes.js";
+import resumeRoutes from "../modules/resumes/resume.routes.js";
+import interviewRoutes from "../modules/interviews/interview.routes.js";
+import aiRoutes from "../modules/ai/ai.routes.js";
 
 const router = express.Router();
 
-router.use("/health", healthRoutes);
 router.use("/auth", authRoutes);
+router.use("/users", userRoutes);
+router.use("/applications", applicationRoutes);
+router.use("/resumes", resumeRoutes);
+router.use("/interviews", interviewRoutes);
+router.use("/ai", aiRoutes);
 
 export default router;

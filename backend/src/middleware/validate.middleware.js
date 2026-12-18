@@ -1,21 +1,27 @@
 
-const validate = (schema) => {
-  return (req, res, next) => {
-    const result = schema.safeParse({
-      body: req.body,
-      params: req.params,
-      query: req.query,
-    });
+import ApiError from "../utils/ApiError.js";
 
-    if (!result.success) {
-      return next(result.error);
-    }
+const validate = (schema) => (req, res, next) => {
+  const result = schema.safeParse({
+    body: req.body,
+    params: req.params,
+    query: req.query,
+  });
 
-    // Store validated values separately
-    req.validated = result.data;
+  if (!result.success) {
+    const errors = result.error.issues.map((issue) => ({
+      field: issue.path.join("."),
+      message: issue.message,
+    }));
 
-    next();
-  };
+    return next(
+      new ApiError(422, "Validation failed", errors)
+    );
+  }
+
+  req.validated = result.data;
+
+  next();
 };
 
 export default validate;

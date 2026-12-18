@@ -1,44 +1,40 @@
 
-import ApiResponse from "../../../utils/ApiResponse.js";
+import authService from "../auth.service.js";
+import asyncHandler from "../../../utils/asyncHandler.js";
+import { sendSuccess } from "../../../utils/ApiResponse.js";
 
-import {
-  registerUser,
-  loginUser,
-  getCurrentUser,
-} from "../auth.service.js";
+const register = asyncHandler(async (req, res) => {
+  const result = await authService.register(req.validated.body);
 
-export const register = async (req, res) => {
-  const result = await registerUser(req.validated.body);
+  sendSuccess(res, {
+    statusCode: 201,
+    message: "Registration successful",
+    data: result,
+  });
+});
 
-  res.status(201).json(
-    new ApiResponse(
-      201,
-      result,
-      "Registration successful"
-    )
-  );
+const login = asyncHandler(async (req, res) => {
+  const result = await authService.login(req.validated.body);
+
+  sendSuccess(res, {
+    message: "Login successful",
+    data: result,
+  });
+});
+
+const getMe = asyncHandler(async (req, res) => {
+  const user = await authService.getMe(req.user.id);
+
+  sendSuccess(res, {
+    message: "User retrieved successfully",
+    data: { user },
+  });
+});
+
+const authController = {
+  register,
+  login,
+  getMe,
 };
 
-export const login = async (req, res) => {
-  const result = await loginUser(req.validated.body);
-
-  res.status(200).json(
-    new ApiResponse(
-      200,
-      result,
-      "Login successful"
-    )
-  );
-};
-
-export const getMe = async (req, res) => {
-  const user = await getCurrentUser(req.user.userId);
-
-  res.status(200).json(
-    new ApiResponse(
-      200,
-      user,
-      "User profile fetched successfully"
-    )
-  );
-};
+export default authController;

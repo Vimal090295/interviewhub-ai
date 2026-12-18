@@ -5,8 +5,8 @@ dotenv.config();
 
 const requiredVariables = [
   "PORT",
-  "JWT_SECRET",
   "MONGO_URI",
+  "JWT_SECRET",
 ];
 
 for (const variable of requiredVariables) {
@@ -17,12 +17,18 @@ for (const variable of requiredVariables) {
   }
 }
 
-export const env = {
+const port = Number(process.env.PORT);
+
+if (!Number.isInteger(port) || port <= 0) {
+  throw new Error("PORT must be a valid positive integer");
+}
+
+export const env = Object.freeze({
   NODE_ENV: process.env.NODE_ENV || "development",
-  PORT: Number(process.env.PORT),
+  PORT: port,
   CLIENT_URL: process.env.CLIENT_URL || "http://localhost:5173",
   MONGO_URI: process.env.MONGO_URI,
   JWT_SECRET: process.env.JWT_SECRET,
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "1d",
   OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
-};
+});

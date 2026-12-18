@@ -2,25 +2,20 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+import userRepository from "../users/user.repository.js";
 import { env } from "../../config/env.js";
 import ApiError from "../../utils/ApiError.js";
 
-import {
-  createUser,
-  findUserByEmail,
-  findUserById,
-} from "../users/user.repository.js";
-
 const generateToken = (userId) => {
   return jwt.sign(
-    { userId: userId.toString() },
+    { id: userId },
     env.JWT_SECRET,
     { expiresIn: env.JWT_EXPIRES_IN }
   );
 };
 
-export const registerUser = async ({ name, email, password }) => {
-  const existingUser = await findUserByEmail(email);
+const register = async ({ name, email, password }) => {
+  const existingUser = await userRepository.findByEmail(email);
 
   if (existingUser) {
     throw new ApiError(409, "Email already registered");
@@ -28,56 +23,50 @@ export const registerUser = async ({ name, email, password }) => {
 
   const hashedPassword = await bcrypt.hash(password, 12);
 
-  const user = await createUser({
+  const user = await userRepository.create({
     name,
     email,
     password: hashedPassword,
   });
 
-  const token = generateToken(user._id);
-
   return {
     user: {
       id: user._id,
       name: user.name,
       email: user.email,
-      role: user.role,
     },
-    token,
+    token: generateToken(user._id.toString()),
   };
 };
 
-export const loginUser = async ({ email, password }) => {
-  const user = await findUserByEmail(email);
+const login = async ({ email, password }) => {
+  const user = await userRepository.findByEmail(email);
 
   if (!user) {
     throw new ApiError(401, "Invalid email or password");
   }
 
-  const isPasswordValid = await bcrypt.compare(
+  const passwordMatches = await bcrypt.compare(
     password,
     user.password
   );
 
-  if (!isPasswordValid) {
+  if (!passwordMatches) {
     throw new ApiError(401, "Invalid email or password");
   }
-
-  const token = generateToken(user._id);
 
   return {
     user: {
       id: user._id,
       name: user.name,
       email: user.email,
-      role: user.role,
     },
-    token,
+    token: generateToken(user._id.toString()),
   };
 };
 
-export const getCurrentUser = async (userId) => {
-  const user = await findUserById(userId);
+const getMe = async (userId) => {
+  const user = await userRepository.findById(userId);
 
   if (!user) {
     throw new ApiError(404, "User not found");
@@ -87,6 +76,13 @@ export const getCurrentUser = async (userId) => {
     id: user._id,
     name: user.name,
     email: user.email,
-    role: user.role,
   };
 };
+
+const authService = {
+  register,
+  login,
+  getMe,
+};
+
+export default authService;

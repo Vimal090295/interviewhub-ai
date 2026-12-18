@@ -2,17 +2,14 @@
 import mongoose from "mongoose";
 import { env } from "./env.js";
 
-export const connectDatabase = async () => {
-  try {
-    const connection = await mongoose.connect(env.MONGO_URI, {
-      serverSelectionTimeoutMS: 10000,
-    });
+const connectDB = async () => {
+  mongoose.set("strictQuery", true);
 
-    console.log(
-      `MongoDB connected successfully: ${connection.connection.host}`
-    );
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    throw error;
-  }
+  await mongoose.connect(env.MONGO_URI);
+
+  console.log(
+    `MongoDB connected: ${mongoose.connection.host}`
+  );
 };
+
+export default connectDB;

@@ -1,39 +1,33 @@
 
 import express from "express";
 
-import {
-  register,
-  login,
-  getMe,
-} from "./controllers/auth.controller.js";
+import authController from "./controllers/auth.controller.js";
+import authMiddleware from "../../middleware/auth.middleware.js";
+import validate from "../../middleware/validate.middleware.js";
 
 import {
   registerSchema,
   loginSchema,
 } from "./auth.validation.js";
 
-import validate from "../../middleware/validate.middleware.js";
-import authMiddleware from "../../middleware/auth.middleware.js";
-import asyncHandler from "../../utils/asyncHandler.js";
-
 const router = express.Router();
 
 router.post(
   "/register",
   validate(registerSchema),
-  asyncHandler(register)
+  authController.register
 );
 
 router.post(
   "/login",
   validate(loginSchema),
-  asyncHandler(login)
+  authController.login
 );
 
 router.get(
   "/me",
   authMiddleware,
-  asyncHandler(getMe)
+  authController.getMe
 );
 
 export default router;

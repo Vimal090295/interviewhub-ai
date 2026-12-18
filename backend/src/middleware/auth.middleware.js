@@ -1,41 +1,36 @@
 
 import jwt from "jsonwebtoken";
-
 import { env } from "../config/env.js";
 import ApiError from "../utils/ApiError.js";
 
 const authMiddleware = (req, res, next) => {
-  const authHeader = req.headers.authorization;
+  const authorization = req.headers.authorization;
 
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  if (!authorization?.startsWith("Bearer ")) {
     return next(
       new ApiError(401, "Authentication required")
     );
   }
 
-  const token = authHeader.split(" ")[1];
-
-  if (!token) {
-    return next(
-      new ApiError(401, "Authentication token missing")
-    );
-  }
+  const token = authorization.split(" ")[1];
 
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET);
 
-    if (!decoded.userId) {
-      throw new Error("Invalid token payload");
-    }
-
     req.user = {
-      userId: decoded.userId,
+      id: decoded.id,
     };
 
     next();
   } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      return next(
+        new ApiError(401, "Authentication token expired")
+      );
+    }
+
     return next(
-      new ApiError(401, "Invalid or expired token")
+      new ApiError(401, "Invalid authentication token")
     );
   }
 };

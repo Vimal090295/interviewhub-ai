@@ -1,14 +1,22 @@
 
-import User from "./user.model.js";
+import User from "../../models/user.model.js";
 
-export const createUser = async (userData) => {
+const create = (userData) => {
   return User.create(userData);
 };
 
-export const findUserByEmail = async (email) => {
+const findByEmail = (email) => {
   return User.findOne({ email }).select("+password");
 };
 
-export const findUserById = async (userId) => {
-  return User.findById(userId);
+const findById = (id) => {
+  return User.findById(id);
 };
+
+const userRepository = {
+  create,
+  findByEmail,
+  findById,
+};
+
+export default userRepository;

@@ -1,41 +1,33 @@
+
 import User from "../models/user.model.js";
 
-const create = (userData) => {
-  return User.create(userData);
-};
+const create = (userData) => User.create(userData);
 
-const findByEmail = (email) => {
-  return User.findOne({ email }).select("+password");
-};
+const findByEmail = (email) =>
+  User.findOne({ email }).select("+password");
 
-const findById = (id) => {
-  return User.findById(id);
-};
+const findById = (id) => User.findById(id);
 
-const findByIdWithPassword = (id) => {
-  return User.findById(id).select("+password");
-};
+const findByIdWithPassword = (id) =>
+  User.findById(id).select("+password");
 
-const findByIdWithRefreshToken = (id) => {
-  return User.findById(id).select("+refreshTokenHash");
-};
+const findByIdWithRefreshToken = (id) =>
+  User.findById(id).select("+refreshTokenHash");
 
-const updateRefreshTokenHash = (id, hash) => {
-  return User.findByIdAndUpdate(
+const updateRefreshTokenHash = (id, hash) =>
+  User.findByIdAndUpdate(
     id,
     { refreshTokenHash: hash },
     { new: true }
   );
-};
 
-const revokeSession = (id) => {
-  return User.findByIdAndUpdate(id, {
+const revokeSession = (id) =>
+  User.findByIdAndUpdate(id, {
     $set: { refreshTokenHash: null },
   });
-};
 
-const changePassword = (id, hashedPassword) => {
-  return User.findByIdAndUpdate(
+const changePassword = (id, hashedPassword) =>
+  User.findByIdAndUpdate(
     id,
     {
       $set: { password: hashedPassword },
@@ -43,6 +35,51 @@ const changePassword = (id, hashedPassword) => {
       $inc: { tokenVersion: 1 },
     },
     { new: true }
+  );
+
+const updateProfile = (id, profileData) =>
+  User.findByIdAndUpdate(
+    id,
+    {
+      $set: Object.fromEntries(
+        Object.entries(profileData).map(([key, value]) => [
+          `profile.${key}`,
+          value,
+        ])
+      ),
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+const updateBasicInfo = (id, data) =>
+  User.findByIdAndUpdate(
+    id,
+    { $set: data },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+const updateSettings = async (id, settingsData) => {
+  const updates = {};
+
+  for (const [section, values] of Object.entries(settingsData)) {
+    for (const [field, value] of Object.entries(values)) {
+      updates[`settings.${section}.${field}`] = value;
+    }
+  }
+
+  return User.findByIdAndUpdate(
+    id,
+    { $set: updates },
+    {
+      new: true,
+      runValidators: true,
+    }
   );
 };
 
@@ -55,6 +92,9 @@ const userRepository = {
   updateRefreshTokenHash,
   revokeSession,
   changePassword,
+  updateProfile,
+  updateBasicInfo,
+  updateSettings,
 };
 
 export default userRepository;

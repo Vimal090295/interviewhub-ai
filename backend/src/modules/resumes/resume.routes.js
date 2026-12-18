@@ -3,7 +3,6 @@ import { Router } from "express";
 
 import authMiddleware from "../../middleware/auth.middleware.js";
 import validateMiddleware from "../../middleware/validate.middleware.js";
-import { validate } from "../../middleware/validate.middleware.js";
 import uploadResumeFile from "./resume.upload.middleware.js";
 
 import {
@@ -29,6 +28,19 @@ import {
   getLatestResumeAnalysis,
   getResumeAnalysisHistory,
 } from "./analysis/resume-analysis.controller.js";
+
+import {
+  resumeMatchParamsSchema,
+  resumeMatchDetailParamsSchema,
+  createResumeMatchSchema,
+} from "./matching/resume-match.validation.js";
+
+import {
+  createResumeMatch,
+  getResumeMatchHistory,
+  getResumeMatchById,
+} from "./matching/resume-match.controller.js";
+
 
 const router = Router();
 
@@ -74,20 +86,39 @@ router.delete(
 
 router.post(
   "/:resumeId/analyze",
-  validate(resumeIdParamsSchema),
+  validateMiddleware(resumeIdParamsSchema),
   startResumeAnalysis
 );
 
 router.get(
   "/:resumeId/analysis",
-  validate(resumeIdParamsSchema),
+  validateMiddleware(resumeIdParamsSchema),
   getLatestResumeAnalysis
 );
 
 router.get(
   "/:resumeId/analyses",
-  validate(resumeIdParamsSchema),
+  validateMiddleware(resumeIdParamsSchema),
   getResumeAnalysisHistory
+);
+
+
+router.post(
+  "/:resumeId/match",
+  validateMiddleware(createResumeMatchSchema),
+  createResumeMatch
+);
+
+router.get(
+  "/:resumeId/matches",
+  validateMiddleware(resumeMatchParamsSchema),
+  getResumeMatchHistory
+);
+
+router.get(
+  "/:resumeId/matches/:matchId",
+  validateMiddleware(resumeMatchDetailParamsSchema),
+  getResumeMatchById
 );
 
 

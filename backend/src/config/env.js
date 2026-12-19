@@ -62,4 +62,12 @@ AI_WORKFLOW_BACKOFF_MS:
 
 AI_WORKFLOW_CONCURRENCY:
   Number(process.env.AI_WORKFLOW_CONCURRENCY || 2),
+
+  SOCKET_CORS_ORIGIN:
+  process.env.SOCKET_CORS_ORIGIN ||
+  process.env.CLIENT_URL ||
+  "http://localhost:5173",
+
+SOCKET_REDIS_ADAPTER:
+  process.env.SOCKET_REDIS_ADAPTER === "true",
 });

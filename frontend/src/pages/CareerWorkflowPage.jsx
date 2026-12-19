@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useSelector } from "react-redux";
 
 import PageHeader from "../components/common/PageHeader";
+import WorkflowProgress from "../features/aiAssistant/components/WorkflowProgress";
+import { useWorkflowSocket } from
+  "../features/aiAssistant/hooks/useWorkflowSocket";
 import {
   useCreateCareerWorkflowMutation,
   useGetCareerWorkflowQuery,
@@ -11,17 +15,8 @@ import {
   useUploadResumeMutation,
 } from "../features/resumes/resumeApi";
 
-const stepLabels = {
-  resume_analysis: "Resume analysis",
-  job_matching: "Job matching",
-  interview_question_generation: "Interview questions",
-  study_plan_generation: "Study plan",
-};
-
-const formatStatus = (status = "") =>
-  status.replaceAll("_", " ");
-
 const CareerWorkflowPage = () => {
+  const token = useSelector((state) => state.auth.token);
   const [workflowId, setWorkflowId] = useState("");
   const [form, setForm] = useState({
     resumeId: "",
@@ -44,22 +39,25 @@ const CareerWorkflowPage = () => {
   const [resumeFile, setResumeFile] = useState(null);
 
   const workflowQuery = useGetCareerWorkflowQuery(workflowId, {
-    pollingInterval: 3000,
     skip: !workflowId,
   });
 
   const workflow = workflowQuery.data;
-  const steps = workflow?.steps || [];
-  const completedSteps = steps.filter(
-    (step) => step.status === "completed"
-  ).length;
-  const progress = steps.length
-    ? Math.round((completedSteps / steps.length) * 100)
-    : 0;
+  const { refetch: refetchWorkflow } = workflowQuery;
   const canRetry = [
     "failed",
     "partially_completed",
   ].includes(workflow?.status);
+
+  const handleSocketUpdate = useCallback(() => {
+    refetchWorkflow();
+  }, [refetchWorkflow]);
+
+  useWorkflowSocket({
+    token,
+    workflowId,
+    onUpdate: handleSocketUpdate,
+  });
 
   const handleCreate = async (event) => {
     event.preventDefault();
@@ -236,50 +234,7 @@ const CareerWorkflowPage = () => {
             </div>
           ) : workflow ? (
             <>
-              <div className="career-workflow-status-heading">
-                <div>
-                  <h2>Workflow progress</h2>
-                  <p>
-                    Status:{" "}
-                    <strong>{formatStatus(workflow.status)}</strong>
-                  </p>
-                </div>
-
-                <span>{progress}%</span>
-              </div>
-
-              <div
-                className="career-workflow-progress"
-                role="progressbar"
-                aria-label="Workflow progress"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-              >
-                <div style={{ width: `${progress}%` }} />
-              </div>
-
-              <ol className="career-workflow-steps">
-                {steps.map((step) => (
-                  <li
-                    className={`career-workflow-step status-${step.status}`}
-                    key={step.key}
-                  >
-                    <div>
-                      <strong>
-                        {stepLabels[step.key] || formatStatus(step.key)}
-                      </strong>
-                      <span>{formatStatus(step.status)}</span>
-                    </div>
-                    {step.summary && <p>{step.summary}</p>}
-                    {step.errorCode && (
-                      <small role="alert">
-                        Error: {step.errorCode}
-                      </small>
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <WorkflowProgress workflow={workflow} />
 
               {canRetry && (
                 <div>

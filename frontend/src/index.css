@@ -3610,3 +3610,65 @@ textarea {
   border-color: #fca5a5;
   background: #fef2f2;
 }
+
+.workflow-progress {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.workflow-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.workflow-progress__header h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.workflow-progress__track {
+  height: 8px;
+  margin: 16px 0;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.workflow-progress__fill {
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 20px;
+  transition: width 300ms ease;
+}
+
+.workflow-progress__steps {
+  display: grid;
+  gap: 12px;
+}
+
+.workflow-progress__step {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.workflow-progress__step > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workflow-progress__step strong,
+.workflow-progress__step span {
+  font-size: 13px;
+}
+
+.workflow-progress__status {
+  margin-bottom: 0;
+  color: #64748b;
+  font-size: 13px;
+}

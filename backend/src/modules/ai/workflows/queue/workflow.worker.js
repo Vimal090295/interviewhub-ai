@@ -10,6 +10,13 @@ import {
 
 import CareerWorkflow from "../career-workflow.model.js";
 
+import {
+  initializeSocketEmitter,
+  closeSocketInfrastructure,
+} from "../realtime/socket.io.js";
+
+await initializeSocketEmitter();
+
 const workerId = randomUUID();
 
 const worker = new Worker(

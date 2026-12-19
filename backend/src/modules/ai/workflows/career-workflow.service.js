@@ -25,6 +25,10 @@ import {
 } from "./queue/workflow.execution.repository.js";
 import { enqueueCareerWorkflow } from "./queue/workflow.queue.js";
 
+import {
+  publishWorkflowUpdate,
+} from "./realtime/workflow.events.js";
+
 import { randomUUID } from "node:crypto";
 
 const createInitialSteps = () =>
@@ -419,6 +423,8 @@ export const executeCareerWorkflow = async ({
   }
 
   try {
+    publishWorkflowUpdate({ workflow });
+
     const context = {
       workflowId,
       userId,
@@ -480,6 +486,11 @@ export const executeCareerWorkflow = async ({
         },
       });
 
+      await notifyWorkflowUpdate({
+        workflowId,
+        userId,
+      });
+
       try {
         const result = await stepFunctions[stepKey]({
           ...context,
@@ -491,6 +502,11 @@ export const executeCareerWorkflow = async ({
           userId,
           stepKey,
           result,
+        });
+
+        await notifyWorkflowUpdate({
+          workflowId,
+          userId,
         });
 
         completedSteps += 1;
@@ -524,11 +540,16 @@ export const executeCareerWorkflow = async ({
           error,
         });
 
+        await notifyWorkflowUpdate({
+          workflowId,
+          userId,
+        });
+
         throw error;
       }
     }
 
-    return await repository.updateWorkflow({
+    const completed = await repository.updateWorkflow({
       workflowId,
       userId,
       updates: {
@@ -538,6 +559,12 @@ export const executeCareerWorkflow = async ({
         errorMessage: null,
       },
     });
+
+    publishWorkflowUpdate({
+      workflow: completed,
+    });
+
+    return completed;
   } catch (error) {
     const current = await repository.findWorkflowByIdForUser({
       workflowId,
@@ -560,6 +587,11 @@ export const executeCareerWorkflow = async ({
         "execution.lastErrorCode":
           error.code || "WORKFLOW_EXECUTION_FAILED",
       },
+    });
+
+    await notifyWorkflowUpdate({
+      workflowId,
+      userId,
     });
 
     throw error;
@@ -618,5 +650,24 @@ export const createCareerWorkflow = async ({
     );
   }
 
+  publishWorkflowUpdate({
+    workflow,
+  });
+
   return workflow;
+};
+
+const notifyWorkflowUpdate = async ({
+  workflowId,
+  userId,
+}) => {
+  const workflow =
+    await repository.findWorkflowByIdForUser({
+      workflowId,
+      userId,
+    });
+
+  if (workflow) {
+    publishWorkflowUpdate({ workflow });
+  }
 };

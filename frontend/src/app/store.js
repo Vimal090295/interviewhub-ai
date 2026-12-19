@@ -8,6 +8,8 @@ import { coachApi } from "../features/coach/coachApi";
 import { studyPlanApi } from "../features/studyPlans/studyPlanApi";
 import { aiAssistantApi } from "../features/aiAssistant/aiAssistantApi";
 import { agentApi } from "../features/aiAssistant/agentApi";
+import { agentActionApi } from
+  "../features/aiAssistant/agentActionApi";
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +20,7 @@ export const store = configureStore({
     [studyPlanApi.reducerPath]: studyPlanApi.reducer,
     [aiAssistantApi.reducerPath]: aiAssistantApi.reducer,
     [agentApi.reducerPath]: agentApi.reducer,
+    [agentActionApi.reducerPath]: agentActionApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
@@ -27,6 +30,7 @@ export const store = configureStore({
       coachApi.middleware,
       studyPlanApi.middleware,
       aiAssistantApi.middleware,
-      agentApi.middleware
+      agentApi.middleware,
+      agentActionApi.middleware 
     ),
 });

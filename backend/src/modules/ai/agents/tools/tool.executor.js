@@ -8,6 +8,10 @@ import KnowledgeDocument from
 
 import ApiError from "../../../../utils/ApiError.js";
 
+import {
+  createActionProposal,
+} from "../actions/action.service.js";
+
 const getMyProfileSchema = z.object({}).strict();
 
 const getMyKnowledgeDocumentsSchema = z.object({
@@ -56,6 +60,22 @@ const toolHandlers = {
       })),
     };
   },
+
+  proposeArchiveApplication: async ({ userId, args }) => {
+  return createActionProposal({
+    userId,
+    actionType: "archive_application",
+    arguments: args,
+  });
+},
+
+proposeUpdateApplicationStatus: async ({ userId, args }) => {
+  return createActionProposal({
+    userId,
+    actionType: "update_application_status",
+    arguments: args,
+  });
+},
 };
 
 export const executeAgentTool = async ({

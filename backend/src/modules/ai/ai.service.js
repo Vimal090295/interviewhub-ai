@@ -129,6 +129,58 @@ export const generateStructuredAI = async ({
   }
 };
 
+export const generateTrackedAIResponse = async ({
+  userId,
+  operation,
+  systemPrompt,
+  userPrompt,
+  correlationId,
+  workflowId,
+  workflowStep,
+}) => {
+  return trackAIOperation({
+    userId,
+    operation,
+    correlationId,
+    workflowId,
+    workflowStep,
+
+    execute: () =>
+      openAIProvider.generateText({
+        systemPrompt,
+        userPrompt,
+      }),
+  });
+};
+
+export const generateTrackedStructuredAI = async ({
+  userId,
+  operation,
+  systemPrompt,
+  userPrompt,
+  schemaName,
+  jsonSchema,
+  correlationId,
+  workflowId,
+  workflowStep,
+}) => {
+  return trackAIOperation({
+    userId,
+    operation,
+    correlationId,
+    workflowId,
+    workflowStep,
+
+    execute: () =>
+      openAIProvider.generateStructured({
+        systemPrompt,
+        userPrompt,
+        schemaName,
+        jsonSchema,
+      }),
+  });
+};
+
 const isAIConfigured = () => Boolean(env.OPENAI_API_KEY);
 
 const aiService = {

@@ -11,6 +11,7 @@ import knowledgeBaseRoutes from "../modules/knowledge-base/knowledge-base.routes
 import conversationRoutes from "../modules/ai/conversations/conversation.routes.js";
 import agentRoutes from "../modules/ai/agents/agent.routes.js";
 import careerWorkflowRoutes from "../modules/ai/workflows/career-workflow.routes.js";
+import aiObservabilityRoutes from "../modules/ai/observability/ai-observability.routes.js";
 
 const router = express.Router();
 
@@ -25,5 +26,6 @@ router.use("/knowledge-base", knowledgeBaseRoutes);
 router.use("/ai/conversations", conversationRoutes);
 router.use("/ai/agent", agentRoutes);
 router.use("/ai/workflows",careerWorkflowRoutes);
+router.use("/ai/observability", aiObservabilityRoutes);
 
 export default router;

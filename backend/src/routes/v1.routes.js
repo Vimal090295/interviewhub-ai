@@ -7,6 +7,7 @@ import resumeRoutes from "../modules/resumes/resume.routes.js";
 import interviewRoutes from "../modules/interviews/interview.routes.js";
 import interviewPrepRoutes from "../modules/interview-prep/interview-prep.routes.js";
 import aiRoutes from "../modules/ai/ai.routes.js";
+import knowledgeBaseRoutes from "../modules/knowledge-base/knowledge-base.routes.js";
 
 const router = express.Router();
 
@@ -17,5 +18,6 @@ router.use("/resumes", resumeRoutes);
 router.use("/interviews", interviewRoutes);
 router.use("/interview-prep", interviewPrepRoutes);
 router.use("/ai", aiRoutes);
+router.use("/knowledge-base", knowledgeBaseRoutes);
 
 export default router;

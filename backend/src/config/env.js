@@ -36,4 +36,16 @@ AI_MAX_OUTPUT_TOKENS: Number(
 AI_TIMEOUT_MS: Number(process.env.AI_TIMEOUT_MS || 45000),
 AI_MAX_RETRIES: Number(process.env.AI_MAX_RETRIES || 2),
 OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
+OPENAI_EMBEDDING_MODEL:
+  process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small",
+
+OPENAI_EMBEDDING_DIMENSIONS:
+  Number(process.env.OPENAI_EMBEDDING_DIMENSIONS || 1536),
+
+MONGODB_VECTOR_INDEX:
+  process.env.MONGODB_VECTOR_INDEX || "knowledge_chunks_vector_index",
+
+RAG_CHUNK_SIZE: Number(process.env.RAG_CHUNK_SIZE || 3000),
+RAG_CHUNK_OVERLAP: Number(process.env.RAG_CHUNK_OVERLAP || 300),
+RAG_TOP_K: Number(process.env.RAG_TOP_K || 5),
 });

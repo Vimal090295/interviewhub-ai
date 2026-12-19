@@ -5,6 +5,7 @@ import authReducer from "../features/auth/authSlice";
 import { authApi } from "../features/auth/authApi";
 import { settingsApi } from "../features/settings/settingsApi";
 import { coachApi } from "../features/coach/coachApi";
+import { studyPlanApi } from "../features/studyPlans/studyPlanApi";
 
 export const store = configureStore({
   reducer: {
@@ -12,12 +13,14 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [settingsApi.reducerPath]: settingsApi.reducer,
     [coachApi.reducerPath]: coachApi.reducer,
+    [studyPlanApi.reducerPath]: studyPlanApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(
       authApi.middleware,
       settingsApi.middleware,
-      coachApi.middleware
+      coachApi.middleware,
+      studyPlanApi.middleware
     ),
 });

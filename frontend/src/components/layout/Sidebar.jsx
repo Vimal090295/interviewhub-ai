@@ -5,6 +5,7 @@ import {
   FileText,
   CalendarDays,
   GraduationCap,
+  BookOpenCheck,
   Bot,
   Settings,
   LogOut,
@@ -38,6 +39,11 @@ const navigation = [
     label: "AI Interview Coach",
     path: "/coach",
     icon: GraduationCap,
+  },
+  {
+    label: "Study Plans",
+    path: "/study-plans",
+    icon: BookOpenCheck,
   },
   {
     label: "AI Assistant",

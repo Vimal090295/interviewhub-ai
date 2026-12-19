@@ -3395,3 +3395,141 @@ textarea {
     flex-wrap: wrap;
   }
 }
+
+
+.study-plans-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.study-plans-header h1 {
+  margin-bottom: 8px;
+}
+
+.study-plans-header p {
+  color: #64748b;
+}
+
+.study-plan-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.study-plan-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.study-plan-panel form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.study-plan-panel input:not([type="checkbox"]),
+.study-plan-panel textarea,
+.study-plan-panel select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.study-plan-panel textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.study-plan-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.study-plan-checkbox {
+  flex-direction: row !important;
+  align-items: center;
+}
+
+.study-plan-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.study-plan-list-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.study-plan-list-item.selected {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.study-plan-list-item span,
+.study-plan-list-item small,
+.study-day > p,
+.study-task p,
+.study-task small {
+  color: #64748b;
+}
+
+.study-plan-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.study-day {
+  padding: 18px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.study-task {
+  display: flex;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.study-task input {
+  margin-top: 4px;
+}
+
+.study-task p {
+  margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+  .study-plans-page {
+    padding: 12px;
+  }
+
+  .study-plan-form-grid,
+  .study-plan-list {
+    grid-template-columns: 1fr;
+  }
+
+  .study-plan-detail-header {
+    flex-direction: column;
+  }
+}

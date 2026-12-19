@@ -47,6 +47,22 @@ import {
   getAnswerEvaluation,
 } from "./ai-evaluation/answer-evaluation.controller.js";
 
+import {
+  startMockInterviewSchema,
+  mockInterviewIdSchema,
+  submitMockAnswerSchema,
+} from "./mock-interview/mock-interview.validation.js";
+
+import {
+  startMockInterview,
+  getMockInterviews,
+  getMockInterview,
+  submitMockAnswer,
+  pauseMockInterview,
+  resumeMockInterview,
+  completeMockInterview,
+  getMockInterviewReport,
+} from "./mock-interview/mock-interview.controller.js";
 const router = Router();
 
 const evaluationLimiter = rateLimit({
@@ -57,6 +73,17 @@ const evaluationLimiter = rateLimit({
   message: {
     success: false,
     message: "Too many answer evaluation requests. Please try again later.",
+  },
+});
+
+const mockInterviewLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 15,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many mock interview requests. Please try again later.",
   },
 });
 
@@ -135,5 +162,53 @@ router.get(
   getAnswerEvaluation
 );
 
+router.post(
+  "/mock-interviews",
+  mockInterviewLimiter,
+  validateMiddleware(startMockInterviewSchema),
+  startMockInterview
+);
+
+router.get(
+  "/mock-interviews",
+  getMockInterviews
+);
+
+router.get(
+  "/mock-interviews/:sessionId",
+  validateMiddleware(mockInterviewIdSchema),
+  getMockInterview
+);
+
+router.post(
+  "/mock-interviews/:sessionId/answer",
+  mockInterviewLimiter,
+  validateMiddleware(submitMockAnswerSchema),
+  submitMockAnswer
+);
+
+router.patch(
+  "/mock-interviews/:sessionId/pause",
+  validateMiddleware(mockInterviewIdSchema),
+  pauseMockInterview
+);
+
+router.patch(
+  "/mock-interviews/:sessionId/resume",
+  validateMiddleware(mockInterviewIdSchema),
+  resumeMockInterview
+);
+
+router.post(
+  "/mock-interviews/:sessionId/complete",
+  validateMiddleware(mockInterviewIdSchema),
+  completeMockInterview
+);
+
+router.get(
+  "/mock-interviews/:sessionId/report",
+  validateMiddleware(mockInterviewIdSchema),
+  getMockInterviewReport
+);
 
 export default router;

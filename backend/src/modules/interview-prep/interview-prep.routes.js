@@ -63,6 +63,23 @@ import {
   completeMockInterview,
   getMockInterviewReport,
 } from "./mock-interview/mock-interview.controller.js";
+
+
+import {
+  coachOverviewSchema,
+  coachSkillsSchema,
+  coachRecommendationsSchema,
+  coachHistorySchema,
+} from "./coach/coach.validation.js";
+
+import {
+  getCoachOverview,
+  getCoachSkills,
+  getCoachRecommendations,
+  getCoachHistory,
+} from "./coach/coach.controller.js";
+
+
 const router = Router();
 
 const evaluationLimiter = rateLimit({
@@ -210,5 +227,31 @@ router.get(
   validateMiddleware(mockInterviewIdSchema),
   getMockInterviewReport
 );
+
+
+router.get(
+  "/coach/overview",
+  validateMiddleware(coachOverviewSchema),
+  getCoachOverview
+);
+
+router.get(
+  "/coach/skills",
+  validateMiddleware(coachSkillsSchema),
+  getCoachSkills
+);
+
+router.get(
+  "/coach/recommendations",
+  validateMiddleware(coachRecommendationsSchema),
+  getCoachRecommendations
+);
+
+router.get(
+  "/coach/history",
+  validateMiddleware(coachHistorySchema),
+  getCoachHistory
+);
+
 
 export default router;

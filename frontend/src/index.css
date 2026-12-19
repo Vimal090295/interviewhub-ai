@@ -3264,3 +3264,134 @@ textarea {
     flex-direction: column;
   }
 }
+
+.coach-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.coach-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.coach-header h1,
+.coach-panel h2 {
+  margin: 0 0 8px;
+}
+
+.coach-header p,
+.coach-metric-card small,
+.coach-skill-row small,
+.coach-recommendation p,
+.coach-history-row small {
+  color: #64748b;
+}
+
+.coach-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.coach-metric-card,
+.coach-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.coach-metric-card h2 {
+  margin: 12px 0 6px;
+}
+
+.coach-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coach-score-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 50px 2fr;
+  align-items: center;
+  gap: 12px;
+  text-transform: capitalize;
+}
+
+.coach-progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.coach-progress div {
+  height: 100%;
+  background: #4f46e5;
+}
+
+.coach-skill-row,
+.coach-history-row,
+.coach-recommendation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.coach-skill-row div,
+.coach-history-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.coach-recommendation {
+  align-items: flex-start;
+}
+
+.coach-recommendation p {
+  margin: 6px 0;
+}
+
+@media (max-width: 900px) {
+  .coach-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .coach-page {
+    padding: 12px;
+  }
+
+  .coach-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .coach-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-score-row {
+    grid-template-columns: 1fr 45px;
+  }
+
+  .coach-score-row .coach-progress {
+    grid-column: 1 / -1;
+  }
+
+  .coach-skill-row,
+  .coach-history-row {
+    flex-wrap: wrap;
+  }
+}

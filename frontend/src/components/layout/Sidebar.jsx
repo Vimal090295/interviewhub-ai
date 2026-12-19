@@ -4,6 +4,7 @@ import {
   BriefcaseBusiness,
   FileText,
   CalendarDays,
+  GraduationCap,
   Bot,
   Settings,
   LogOut,
@@ -32,6 +33,11 @@ const navigation = [
     label: "Interview Preparation",
     path: "/interviews",
     icon: CalendarDays,
+  },
+  {
+    label: "AI Interview Coach",
+    path: "/coach",
+    icon: GraduationCap,
   },
   {
     label: "AI Assistant",

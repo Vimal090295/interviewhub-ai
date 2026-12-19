@@ -40,6 +40,7 @@ const startMockInterview = async ({ userId, questionSetId, difficulty }) => {
     difficulty: item.difficulty || difficulty || "intermediate",
     answerGuidance: item.answerGuidance || "",
     keyPoints: item.keyPoints || [],
+    relatedSkill: item.relatedSkill || "general",
   }));
 
   const firstQuestion = questions[0];
@@ -59,6 +60,7 @@ const startMockInterview = async ({ userId, questionSetId, difficulty }) => {
       questionText: firstQuestion.questionText,
       questionType: firstQuestion.questionType,
       difficulty: firstQuestion.difficulty,
+      relatedSkill: firstQuestion.relatedSkill,
     },
   });
 
@@ -112,6 +114,7 @@ const submitAnswer = async ({ sessionId, userId, answer }) => {
     questionText: currentQuestion.questionText,
     questionType: currentQuestion.questionType,
     difficulty: currentQuestion.difficulty,
+    relatedSkill: currentQuestion.relatedSkill || "general",
     answer,
     answeredAt: new Date(),
     feedback: {
@@ -160,6 +163,7 @@ const submitAnswer = async ({ sessionId, userId, answer }) => {
         questionText: nextBaseQuestion.questionText,
         questionType: nextBaseQuestion.questionType,
         difficulty: nextBaseQuestion.difficulty,
+        relatedSkill: nextBaseQuestion.relatedSkill || "general",
       };
     }
   }

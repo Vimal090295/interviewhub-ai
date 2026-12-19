@@ -27,6 +27,10 @@ const transcriptSchema = new mongoose.Schema(
     feedback: { type: feedbackSchema, default: null },
     followUpQuestion: { type: String, default: null },
     answeredAt: { type: Date, default: null },
+    relatedSkill: {
+  type: String,
+  default: "general",
+},
   },
   { timestamps: true }
 );
@@ -70,6 +74,11 @@ const mockInterviewSchema = new mongoose.Schema(
         difficulty: { type: String, default: "intermediate" },
         answerGuidance: { type: String, default: "" },
         keyPoints: [{ type: String }],
+        relatedSkill: {
+  type: String,
+  default: "general",
+  trim: true,
+},
       },
     ],
 
@@ -81,6 +90,10 @@ const mockInterviewSchema = new mongoose.Schema(
       questionType: { type: String, default: "technical" },
       difficulty: { type: String, default: "intermediate" },
       questionId: { type: String, default: null },
+      relatedSkill: {
+  type: String,
+  default: "general",
+},
     },
 
     transcript: [transcriptSchema],

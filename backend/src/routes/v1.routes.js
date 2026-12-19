@@ -8,11 +8,9 @@ import interviewRoutes from "../modules/interviews/interview.routes.js";
 import interviewPrepRoutes from "../modules/interview-prep/interview-prep.routes.js";
 import aiRoutes from "../modules/ai/ai.routes.js";
 import knowledgeBaseRoutes from "../modules/knowledge-base/knowledge-base.routes.js";
-import conversationRoutes from
-  "../modules/ai/conversations/conversation.routes.js";
-
-  import agentRoutes from
-  "../modules/ai/agents/agent.routes.js";
+import conversationRoutes from "../modules/ai/conversations/conversation.routes.js";
+import agentRoutes from "../modules/ai/agents/agent.routes.js";
+import careerWorkflowRoutes from "../modules/ai/workflows/career-workflow.routes.js";
 
 const router = express.Router();
 
@@ -26,5 +24,6 @@ router.use("/ai", aiRoutes);
 router.use("/knowledge-base", knowledgeBaseRoutes);
 router.use("/ai/conversations", conversationRoutes);
 router.use("/ai/agent", agentRoutes);
+router.use("/ai/workflows",careerWorkflowRoutes);
 
 export default router;

@@ -20,6 +20,18 @@ const workflowStepSchema = new mongoose.Schema(
       default: STEP_STATUS.PENDING,
     },
 
+    attemptCount: {
+      type: Number,
+      default: 0,
+    },
+
+    idempotencyKey: {
+      type: String,
+      default: null,
+    },
+
+    lastAttemptAt: Date,
+
     startedAt: Date,
     completedAt: Date,
 
@@ -87,6 +99,43 @@ const careerWorkflowSchema = new mongoose.Schema(
     steps: {
       type: [workflowStepSchema],
       default: [],
+    },
+
+    execution: {
+      attemptCount: {
+        type: Number,
+        default: 0,
+      },
+
+      maxAttempts: {
+        type: Number,
+        default: 3,
+      },
+
+      lockedAt: {
+        type: Date,
+        default: null,
+      },
+
+      workerId: {
+        type: String,
+        default: null,
+      },
+
+      lastHeartbeatAt: {
+        type: Date,
+        default: null,
+      },
+
+      lastErrorCode: {
+        type: String,
+        default: null,
+      },
+
+      nextRetryAt: {
+        type: Date,
+        default: null,
+      },
     },
 
     result: {

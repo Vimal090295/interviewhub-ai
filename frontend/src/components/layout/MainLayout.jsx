@@ -8,6 +8,9 @@ import Header from "./Header";
 
 import { logout } from "../../features/auth/authSlice";
 import { authApi } from "../../features/auth/authApi";
+import { careerWorkflowApi } from
+  "../../features/careerWorkflows/careerWorkflowApi";
+import { resumeApi } from "../../features/resumes/resumeApi";
 
 const MainLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -20,6 +23,8 @@ const MainLayout = () => {
 
     dispatch(logout());
     dispatch(authApi.util.resetApiState());
+    dispatch(careerWorkflowApi.util.resetApiState());
+    dispatch(resumeApi.util.resetApiState());
 
     navigate("/login", { replace: true });
   };

@@ -3533,3 +3533,80 @@ textarea {
     flex-direction: column;
   }
 }
+
+.career-workflow-status-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.career-workflow-status-heading h2 {
+  margin: 0 0 8px;
+}
+
+.career-workflow-status-heading p {
+  margin: 0;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.career-workflow-progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.career-workflow-progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: #4f46e5;
+  transition: width 200ms ease;
+}
+
+.career-workflow-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-workflow-step {
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.career-workflow-step > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.career-workflow-step span,
+.career-workflow-step small {
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.career-workflow-step p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.career-workflow-step.status-completed {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.career-workflow-step.status-running {
+  border-color: #a5b4fc;
+  background: #eef2ff;
+}
+
+.career-workflow-step.status-failed {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}

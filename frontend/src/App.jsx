@@ -21,6 +21,7 @@ import CoachDashboardPage from "./pages/CoachDashboardPage";
 import StudyPlansPage from "./pages/StudyPlansPage";
 import AIAssistantPage from "./pages/AIAssistantPage";
 import SettingsPage from "./pages/SettingsPage";
+import CareerWorkflowPage from "./pages/CareerWorkflowPage";
 
 const App = () => {
   return (
@@ -42,6 +43,10 @@ const App = () => {
 <Route path="/interviews" element={<InterviewPrepPage  />} />
 <Route path="/coach" element={<CoachDashboardPage />} />
 <Route path="/study-plans" element={<StudyPlansPage />} />
+<Route
+  path="/career-workflows"
+  element={<CareerWorkflowPage />}
+/>
 <Route path="/ai-assistant" element={<AIAssistantPage />} />
 <Route path="/settings" element={<SettingsPage  />} />
           </Route>

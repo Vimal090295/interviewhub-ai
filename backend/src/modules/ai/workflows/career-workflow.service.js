@@ -19,6 +19,14 @@ import {
   runStudyPlanGeneration,
 } from "./career-workflow.adapters.js";
 
+import {
+  claimWorkflow,
+  releaseWorkflowLock,
+} from "./queue/workflow.execution.repository.js";
+import { enqueueCareerWorkflow } from "./queue/workflow.queue.js";
+
+import { randomUUID } from "node:crypto";
+
 const createInitialSteps = () =>
   WORKFLOW_STEP_ORDER.map((key) => ({
     key,
@@ -315,4 +323,300 @@ export const getCareerWorkflow = async ({
 
 export const getMyCareerWorkflows = async (userId) => {
   return repository.findWorkflowsForUser(userId);
+};
+
+export const retryCareerWorkflow = async ({
+  workflowId,
+  userId,
+}) => {
+  const workflow =
+    await repository.findWorkflowByIdForUser({
+      workflowId,
+      userId,
+    });
+
+  if (!workflow) {
+    throw new ApiError(404, "Workflow not found.");
+  }
+
+  if (
+    !["failed", "partially_completed"].includes(
+      workflow.status
+    )
+  ) {
+    throw new ApiError(
+      409,
+      "Only failed or partially completed workflows can be retried."
+    );
+  }
+
+  if (workflow.execution?.lockedAt) {
+    throw new ApiError(
+      409,
+      "Workflow is currently being processed."
+    );
+  }
+
+  const retryStatus =
+    workflow.status === WORKFLOW_STATUS.FAILED
+      ? WORKFLOW_STATUS.PENDING
+      : workflow.status;
+
+  if (retryStatus !== workflow.status) {
+    await repository.updateWorkflow({
+      workflowId,
+      userId,
+      updates: {
+        status: retryStatus,
+      },
+    });
+  }
+
+  try {
+    await enqueueCareerWorkflow({
+      workflowId,
+      userId,
+      jobId: `career-workflow-${workflowId}-retry-${randomUUID()}`,
+    });
+  } catch (error) {
+    if (retryStatus !== workflow.status) {
+      await repository.updateWorkflow({
+        workflowId,
+        userId,
+        updates: {
+          status: workflow.status,
+        },
+      });
+    }
+
+    throw error;
+  }
+
+  return {
+    workflowId,
+    status: retryStatus,
+    message: "Retry has been queued.",
+  };
+};
+
+export const executeCareerWorkflow = async ({
+  workflowId,
+  userId,
+  workerId,
+}) => {
+  const workflow = await claimWorkflow({
+    workflowId,
+    userId,
+    workerId,
+  });
+
+  if (!workflow) {
+    // Another worker may already own it, or it may have finished.
+    return {
+      skipped: true,
+      reason: "Workflow is not claimable.",
+    };
+  }
+
+  try {
+    const context = {
+      workflowId,
+      userId,
+      resumeId: workflow.resume,
+      targetRole: workflow.targetRole,
+      jobDescription: workflow.jobDescription,
+    };
+
+    let completedSteps = 0;
+
+    for (const stepKey of WORKFLOW_STEP_ORDER) {
+      const current = await repository.findWorkflowByIdForUser({
+        workflowId,
+        userId,
+      });
+
+      const step = current.steps.find(
+        (item) => item.key === stepKey
+      );
+
+      // Never repeat an already completed step.
+      if (step?.status === STEP_STATUS.COMPLETED) {
+        completedSteps += 1;
+
+        if (stepKey === WORKFLOW_STEPS.RESUME_ANALYSIS) {
+          context.resumeAnalysisId =
+            current.result.resumeAnalysisId;
+        }
+
+        if (stepKey === WORKFLOW_STEPS.JOB_MATCHING) {
+          context.resumeMatchId =
+            current.result.resumeMatchId;
+        }
+
+        continue;
+      }
+
+      const idempotencyKey =
+        step.idempotencyKey ||
+        `${workflowId}:${stepKey}`;
+
+      await repository.updateWorkflowStep({
+        workflowId,
+        userId,
+        stepKey,
+        updates: {
+          status: STEP_STATUS.RUNNING,
+          idempotencyKey,
+          lastAttemptAt: new Date(),
+          attemptCount: (step.attemptCount || 0) + 1,
+        },
+      });
+
+      await repository.updateWorkflow({
+        workflowId,
+        userId,
+        updates: {
+          currentStep: stepKey,
+        },
+      });
+
+      try {
+        const result = await stepFunctions[stepKey]({
+          ...context,
+          idempotencyKey,
+        });
+
+        await setStepCompleted({
+          workflowId,
+          userId,
+          stepKey,
+          result,
+        });
+
+        completedSteps += 1;
+
+        if (stepKey === WORKFLOW_STEPS.RESUME_ANALYSIS) {
+          context.resumeAnalysisId = result.id;
+        }
+
+        if (stepKey === WORKFLOW_STEPS.JOB_MATCHING) {
+          context.resumeMatchId = result.id;
+        }
+
+        if (
+          stepKey ===
+          WORKFLOW_STEPS.INTERVIEW_QUESTION_GENERATION
+        ) {
+          context.generatedQuestionSetId = result.id;
+        }
+
+        if (
+          stepKey ===
+          WORKFLOW_STEPS.STUDY_PLAN_GENERATION
+        ) {
+          context.studyPlanId = result.id;
+        }
+      } catch (error) {
+        await setStepFailed({
+          workflowId,
+          userId,
+          stepKey,
+          error,
+        });
+
+        throw error;
+      }
+    }
+
+    return await repository.updateWorkflow({
+      workflowId,
+      userId,
+      updates: {
+        status: WORKFLOW_STATUS.COMPLETED,
+        currentStep: null,
+        completedAt: new Date(),
+        errorMessage: null,
+      },
+    });
+  } catch (error) {
+    const current = await repository.findWorkflowByIdForUser({
+      workflowId,
+      userId,
+    });
+
+    const hasCompletedStep = current.steps.some(
+      (step) => step.status === STEP_STATUS.COMPLETED
+    );
+
+    await repository.updateWorkflow({
+      workflowId,
+      userId,
+      updates: {
+        status: hasCompletedStep
+          ? WORKFLOW_STATUS.PARTIALLY_COMPLETED
+          : WORKFLOW_STATUS.PENDING,
+
+        errorMessage: "Workflow execution attempt failed.",
+        "execution.lastErrorCode":
+          error.code || "WORKFLOW_EXECUTION_FAILED",
+      },
+    });
+
+    throw error;
+  } finally {
+    await releaseWorkflowLock({
+      workflowId,
+      userId,
+      workerId,
+    });
+  }
+};
+
+export const createCareerWorkflow = async ({
+  userId,
+  resumeId,
+  targetRole,
+  jobDescription,
+}) => {
+  await assertResumeOwned({
+    resumeId,
+    userId,
+  });
+
+  const workflow = await repository.createWorkflow({
+    user: userId,
+    resume: resumeId,
+    targetRole,
+    jobDescription,
+
+    status: WORKFLOW_STATUS.PENDING,
+
+    currentStep: WORKFLOW_STEPS.RESUME_ANALYSIS,
+
+    steps: createInitialSteps(),
+  });
+
+  try {
+    await enqueueCareerWorkflow({
+      workflowId: workflow._id,
+      userId,
+    });
+  } catch (error) {
+    await repository.updateWorkflow({
+      workflowId: workflow._id,
+      userId,
+      updates: {
+        status: WORKFLOW_STATUS.FAILED,
+        errorMessage: "Unable to enqueue workflow.",
+        "execution.lastErrorCode": "QUEUE_ENQUEUE_FAILED",
+      },
+    });
+
+    throw new ApiError(
+      503,
+      "Workflow could not be scheduled. Please try again."
+    );
+  }
+
+  return workflow;
 };

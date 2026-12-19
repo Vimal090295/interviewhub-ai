@@ -10,6 +10,9 @@ import { aiAssistantApi } from "../features/aiAssistant/aiAssistantApi";
 import { agentApi } from "../features/aiAssistant/agentApi";
 import { agentActionApi } from
   "../features/aiAssistant/agentActionApi";
+import { careerWorkflowApi } from
+  "../features/careerWorkflows/careerWorkflowApi";
+import { resumeApi } from "../features/resumes/resumeApi";
 
 export const store = configureStore({
   reducer: {
@@ -21,6 +24,8 @@ export const store = configureStore({
     [aiAssistantApi.reducerPath]: aiAssistantApi.reducer,
     [agentApi.reducerPath]: agentApi.reducer,
     [agentActionApi.reducerPath]: agentActionApi.reducer,
+    [careerWorkflowApi.reducerPath]: careerWorkflowApi.reducer,
+    [resumeApi.reducerPath]: resumeApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
@@ -31,6 +36,8 @@ export const store = configureStore({
       studyPlanApi.middleware,
       aiAssistantApi.middleware,
       agentApi.middleware,
-      agentActionApi.middleware 
+      agentActionApi.middleware,
+      careerWorkflowApi.middleware,
+      resumeApi.middleware
     ),
 });

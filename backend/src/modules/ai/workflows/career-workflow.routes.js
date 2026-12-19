@@ -12,6 +12,7 @@ import {
   createWorkflow,
   getWorkflow,
   getMyWorkflows,
+  retryWorkflow,
 } from "./career-workflow.controller.js";
 
 const router = Router();
@@ -22,6 +23,12 @@ router.post(
   "/",
   validate(createCareerWorkflowSchema),
   createWorkflow
+);
+
+router.post(
+  "/:workflowId/retry",
+  validate(workflowIdSchema),
+  retryWorkflow
 );
 
 router.get(

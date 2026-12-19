@@ -48,4 +48,18 @@ MONGODB_VECTOR_INDEX:
 RAG_CHUNK_SIZE: Number(process.env.RAG_CHUNK_SIZE || 3000),
 RAG_CHUNK_OVERLAP: Number(process.env.RAG_CHUNK_OVERLAP || 300),
 RAG_TOP_K: Number(process.env.RAG_TOP_K || 5),
+REDIS_URL:
+  process.env.REDIS_URL || "redis://127.0.0.1:6379",
+
+AI_WORKFLOW_QUEUE:
+  process.env.AI_WORKFLOW_QUEUE || "career-workflow-queue",
+
+AI_WORKFLOW_ATTEMPTS:
+  Number(process.env.AI_WORKFLOW_ATTEMPTS || 3),
+
+AI_WORKFLOW_BACKOFF_MS:
+  Number(process.env.AI_WORKFLOW_BACKOFF_MS || 5000),
+
+AI_WORKFLOW_CONCURRENCY:
+  Number(process.env.AI_WORKFLOW_CONCURRENCY || 2),
 });

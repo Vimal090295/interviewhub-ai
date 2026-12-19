@@ -10,6 +10,7 @@ import {
   Settings,
   LogOut,
   X,
+  ListChecks,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -44,6 +45,11 @@ const navigation = [
     label: "Study Plans",
     path: "/study-plans",
     icon: BookOpenCheck,
+  },
+  {
+    label: "Career Workflow",
+    path: "/career-workflows",
+    icon: ListChecks,
   },
   {
     label: "AI Assistant",

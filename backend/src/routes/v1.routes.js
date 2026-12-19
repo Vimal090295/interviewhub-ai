@@ -11,6 +11,9 @@ import knowledgeBaseRoutes from "../modules/knowledge-base/knowledge-base.routes
 import conversationRoutes from
   "../modules/ai/conversations/conversation.routes.js";
 
+  import agentRoutes from
+  "../modules/ai/agents/agent.routes.js";
+
 const router = express.Router();
 
 router.use("/auth", authRoutes);
@@ -22,5 +25,6 @@ router.use("/interview-prep", interviewPrepRoutes);
 router.use("/ai", aiRoutes);
 router.use("/knowledge-base", knowledgeBaseRoutes);
 router.use("/ai/conversations", conversationRoutes);
+router.use("/ai/agent", agentRoutes);
 
 export default router;

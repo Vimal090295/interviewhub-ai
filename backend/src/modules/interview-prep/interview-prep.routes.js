@@ -80,6 +80,24 @@ import {
 } from "./coach/coach.controller.js";
 
 
+import {
+  generateStudyPlanSchema,
+  studyPlanIdSchema,
+  updateStudyTaskSchema,
+  updateStudyPlanStatusSchema,
+} from "./study-plans/study-plan.validation.js";
+
+import {
+  generateStudyPlan,
+  getStudyPlans,
+  getStudyPlan,
+  updateStudyTask,
+  updateStudyPlanStatus,
+  deleteStudyPlan,
+} from "./study-plans/study-plan.controller.js";
+
+
+
 const router = Router();
 
 const evaluationLimiter = rateLimit({
@@ -252,6 +270,43 @@ router.get(
   validateMiddleware(coachHistorySchema),
   getCoachHistory
 );
+
+
+router.post(
+  "/study-plans/generate",
+  validateMiddleware(generateStudyPlanSchema),
+  generateStudyPlan
+);
+
+router.get(
+  "/study-plans",
+  getStudyPlans
+);
+
+router.get(
+  "/study-plans/:planId",
+  validateMiddleware(studyPlanIdSchema),
+  getStudyPlan
+);
+
+router.patch(
+  "/study-plans/:planId/tasks/:taskId",
+  validateMiddleware(updateStudyTaskSchema),
+  updateStudyTask
+);
+
+router.patch(
+  "/study-plans/:planId/status",
+  validateMiddleware(updateStudyPlanStatusSchema),
+  updateStudyPlanStatus
+);
+
+router.delete(
+  "/study-plans/:planId",
+  validateMiddleware(studyPlanIdSchema),
+  deleteStudyPlan
+);
+
 
 
 export default router;

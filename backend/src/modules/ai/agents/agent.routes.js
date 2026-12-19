@@ -21,4 +21,11 @@ router.post(
   executeAgent
 );
 
+router.post(
+  "/run",
+  authMiddleware,
+  validate(agentRunSchema),
+  runAgent
+);
+
 export default router;

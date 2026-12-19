@@ -48,6 +48,21 @@ const agentRunSchema = new mongoose.Schema(
       default: "completed",
     },
 
+    selectedAgent: {
+  type: String,
+  enum: [
+    "resume",
+    "job",
+    "interview",
+    "knowledge",
+  ],
+},
+
+routingReason: {
+  type: String,
+  maxlength: 1000,
+},
+
     provider: String,
     model: String,
 

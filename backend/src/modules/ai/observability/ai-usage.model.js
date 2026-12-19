@@ -13,19 +13,16 @@ const aiUsageSchema = new mongoose.Schema(
       type: String,
       required: true,
       index: true,
-      // Examples:
-      // resume_analysis, job_matching, interview_generation,
-      // answer_evaluation, rag_query, agent_run
     },
 
     provider: {
       type: String,
-      required: true,
+      default: "unknown",
     },
 
     model: {
       type: String,
-      required: true,
+      default: "unknown",
     },
 
     status: {
@@ -37,41 +34,31 @@ const aiUsageSchema = new mongoose.Schema(
     inputTokens: {
       type: Number,
       default: null,
-      min: 0,
     },
 
     outputTokens: {
       type: Number,
       default: null,
-      min: 0,
     },
 
     totalTokens: {
       type: Number,
       default: null,
-      min: 0,
     },
 
     durationMs: {
       type: Number,
       required: true,
-      min: 0,
     },
 
     estimatedCost: {
       type: Number,
       default: null,
-      min: 0,
     },
 
     currency: {
       type: String,
       default: "USD",
-    },
-
-    pricingVersion: {
-      type: String,
-      default: null,
     },
 
     responseId: {
@@ -82,14 +69,12 @@ const aiUsageSchema = new mongoose.Schema(
     correlationId: {
       type: String,
       default: null,
-      index: true,
     },
 
     workflowId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "CareerWorkflow",
       default: null,
-      index: true,
     },
 
     workflowStep: {
@@ -100,7 +85,6 @@ const aiUsageSchema = new mongoose.Schema(
     retryCount: {
       type: Number,
       default: 0,
-      min: 0,
     },
 
     errorCode: {
@@ -112,8 +96,11 @@ const aiUsageSchema = new mongoose.Schema(
 );
 
 aiUsageSchema.index({ user: 1, createdAt: -1 });
-aiUsageSchema.index({ user: 1, operation: 1, createdAt: -1 });
-aiUsageSchema.index({ user: 1, status: 1, createdAt: -1 });
+aiUsageSchema.index({
+  user: 1,
+  operation: 1,
+  createdAt: -1,
+});
 
 const AIUsage = mongoose.model("AIUsage", aiUsageSchema);
 

@@ -1,15 +1,4 @@
 import AIUsage from "./ai-usage.model.js";
-import AIPricing from "./ai-pricing.model.js";
-import { calculateAICost } from "./ai-cost-calculator.js";
-
-const findPricing = async ({ provider, model }) => {
-  return AIPricing.findOne({
-    provider,
-    model,
-    active: true,
-    effectiveFrom: { $lte: new Date() },
-  }).sort({ effectiveFrom: -1 });
-};
 
 export const trackAIOperation = async ({
   userId,
@@ -24,78 +13,64 @@ export const trackAIOperation = async ({
 
   try {
     const result = await execute();
-    const durationMs = Date.now() - startedAt;
 
+    const durationMs = Date.now() - startedAt;
     const metadata = result?.metadata || {};
 
-    const provider = metadata.provider || "unknown";
-    const model = metadata.model || "unknown";
+    // Telemetry must never turn a successful AI response
+    // into a failed application request.
+    try {
+      if (userId) {
+        await AIUsage.create({
+          user: userId,
+          operation,
+          provider: metadata.provider || "unknown",
+          model: metadata.model || "unknown",
+          status: "success",
 
-    const inputTokens = metadata.inputTokens ?? null;
-    const outputTokens = metadata.outputTokens ?? null;
-    const totalTokens = metadata.totalTokens ?? null;
+          inputTokens: metadata.inputTokens ?? null,
+          outputTokens: metadata.outputTokens ?? null,
+          totalTokens: metadata.totalTokens ?? null,
 
-    let pricing = null;
+          durationMs,
+          responseId: metadata.responseId || null,
 
-    if (inputTokens !== null && outputTokens !== null) {
-      pricing = await findPricing({ provider, model });
+          correlationId,
+          workflowId,
+          workflowStep,
+          retryCount,
+        });
+      }
+    } catch (trackingError) {
+      console.error("AI usage tracking failed:", {
+        name: trackingError.name,
+        code: trackingError.code,
+      });
     }
-
-    const cost = pricing
-      ? calculateAICost({
-          inputTokens,
-          outputTokens,
-          pricing,
-        })
-      : {
-          estimatedCost: null,
-          currency: "USD",
-          pricingVersion: null,
-        };
-
-    await AIUsage.create({
-      user: userId,
-      operation,
-      provider,
-      model,
-      status: "success",
-      inputTokens,
-      outputTokens,
-      totalTokens,
-      durationMs,
-      ...cost,
-      responseId: metadata.responseId || null,
-      correlationId,
-      workflowId,
-      workflowStep,
-      retryCount,
-    });
 
     return result;
   } catch (error) {
     const durationMs = Date.now() - startedAt;
 
-    // Do not store prompts, user content, tokens or raw error messages.
     try {
-      await AIUsage.create({
-        user: userId,
-        operation,
-        provider: "unknown",
-        model: "unknown",
-        status: "failed",
-        durationMs,
-        correlationId,
-        workflowId,
-        workflowStep,
-        retryCount,
-        errorCode: error.code || error.name || "AI_OPERATION_FAILED",
-      });
+      if (userId) {
+        await AIUsage.create({
+          user: userId,
+          operation,
+          status: "failed",
+          durationMs,
+          correlationId,
+          workflowId,
+          workflowStep,
+          retryCount,
+          errorCode: error.code || error.name || "AI_OPERATION_FAILED",
+        });
+      }
     } catch (trackingError) {
-      // A telemetry failure must not hide the original AI error.
-      console.error(
-        "AI usage recording failed:",
-        trackingError.message
-      );
+      console.error("AI failure tracking failed:", {
+        name: trackingError.name,
+        code: trackingError.code,
+      });
     }
 
     throw error;

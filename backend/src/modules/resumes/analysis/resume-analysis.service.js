@@ -55,10 +55,14 @@ const startAnalysis = async ({ resumeId, userId }) => {
 
     // 6. Ask the configured AI provider for structured output.
     const aiResponse = await generateStructuredAI({
-      systemPrompt: resumeAnalysisSystemPrompt,
-      userPrompt: buildResumeAnalysisPrompt(resumeText),
-      schemaName: "resume_analysis",
-      jsonSchema: resumeAnalysisJsonSchema,
+       userId,
+  operation: "resume_analysis",
+
+  systemPrompt,
+  userPrompt,
+
+  schemaName: "resume_analysis",
+  jsonSchema: resumeAnalysisJsonSchema,
     });
 
     // 7. Persist the result and usage metadata.

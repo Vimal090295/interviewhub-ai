@@ -15,7 +15,11 @@ export const testAI = asyncHandler(async (req, res) => {
   ensureDevelopmentEndpoint();
 
   const result = await aiService.generateAssistantResponse(
-    req.validated.body.prompt
+    req.validated.body.prompt,
+     {
+    userId: req.user.id,
+    correlationId: req.correlationId,
+  }
   );
 
   return sendSuccess(res, {
